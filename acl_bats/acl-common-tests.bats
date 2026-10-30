@@ -7,7 +7,7 @@ setup() {
     _common_setup  
 }
 
-@test "02.users created" {
+@test "01. users created" {
     grep asir2_1 /etc/passwd
     grep asir2_2 /etc/passwd
     grep asir1_1 /etc/passwd
@@ -18,7 +18,7 @@ setup() {
     grep teacher2 /etc/passwd
 }
 
-@test "03.existance of groups" {    
+@test "02. groups created" {    
     grep student /etc/group
     grep teacher /etc/group
     grep asir2 /etc/group
@@ -26,7 +26,7 @@ setup() {
     grep smr1a /etc/group
 }
 
-@test "04. users belong to class groups" { 
+@test "03. users belong to class groups" { 
     id -nG asir2_1 | grep "\basir2\b"
     id -nG asir2_2 | grep "\basir2\b"
     id -nG asir1_1 | grep "\basir1\b"
@@ -35,7 +35,7 @@ setup() {
     id -nG smr1a_2 | grep "\bsmr1a\b"
     
 }
-@test "05. users belong to student and teacher groups" { 
+@test "04. users belong to student and teacher groups" { 
     id -nG asir2_1 | grep "\bstudent\b"
     id -nG asir2_2 | grep "\bstudent\b"
     id -nG asir1_1 | grep "\bstudent\b"

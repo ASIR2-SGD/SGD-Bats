@@ -49,24 +49,28 @@ setup() {
     getfacl -p /shared/aula13 | grep 'default:group:teacher:rwx'    
 }
 
-@test "6. check perms on /shared/aula14" {    
+@test "06. check perms on /shared/aula14" {    
     getfacl -p /shared/aula14 | grep 'default:group:asir1:r-x'
     getfacl -p /shared/aula14 | grep 'default:group:teacher:rwx'    
 }
 
 
-@test "7.Create files as student in allowed folders" {
+@test "07. Create files as student in allowed folders" {
     su -c 'touch /shared/misc/test' smr1a_1
     su -c 'rm /shared/misc/test' smr1a_1
 }
 
-@test "8.Create files as teacher in aula13 folders" {
+@test "08. Create files as teacher in aula13 folders" {
     su -c 'touch /shared/aula13/test' teacher1
     getfacl -p /shared/aula13/test | grep 'group:smr1a:r-x'
     su -c 'rm /shared/aula13/test' teacher1
 }
 
-@test "9.Create files as asir2_1 in not allowed folders" {
+@test "09. Create files as asir2_1 in not allowed folders" {
     ! su -c 'touch /shared/common/test' asir2_1
     ! su -c 'touch /shared/asir1/test' asir2_1
+}
+
+@test "10. NFS showmount" {
+    showmount -e file-srv.incus | grep '/shared *'    
 }
