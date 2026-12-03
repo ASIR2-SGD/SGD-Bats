@@ -23,3 +23,15 @@ setup() {
 @test "05. Check config tree with user cn=admin,cn=config (1234)" {    
     ldapsearch -H ldap://localhost -D cn=admin,cn=config -w 1234 -b cn=config -s base
 }
+
+@test "06. Check TLS" {    
+    ldapsearch -x -ZZ -H ldap://localhost -b dc=ies,dc=grao -s base 
+}
+
+@test "07. Check LDAPS" {    
+        ldapsearch -x -H ldaps://localhost -b dc=ies,dc=grao -s base 
+
+}
+
+
+
